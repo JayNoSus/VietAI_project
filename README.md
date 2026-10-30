@@ -1,38 +1,44 @@
-# 🎈 Blank app template
+# AI-Powered PDF Quiz Generator & Chat Assistant
 
-A simple Streamlit app template for you to modify!
+A Python-based web application built with **Streamlit** and **Google Gemini 1.5 Flash API**. This tool allows users to upload PDF lecture notes or textbooks, automatically generate interactive multiple-choice quizzes, and chat with an AI virtual assistant based strictly on the document's content.
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://blank-app-template.streamlit.app/)
+## 🚀 Key Features
+* **PDF Processing & Merging:** Upload multiple PDF files simultaneously. The app uses `PyMuPDF` (`fitz`) to extract text and merge documents for embedded viewing.
+* **Automated Quiz Generation:** Utilizes few-shot prompting to force the LLM to generate strict multiple-choice questions parsed directly into an interactive UI.
+* **Real-time Grading & Explanations:** Validates user answers dynamically by re-prompting the Gemini API to provide deep, context-aware explanations for correct/incorrect choices.
+* **Contextual Chatbot:** A side-panel chat interface featuring real-time streaming responses, allowing users to ask specific questions about the uploaded materials.
 
-### How to run it on your own machine
+## 🛠️ Tech Stack
+* **Language:** Python 3
+* **Frontend/UI:** Streamlit
+* **PDF Parser:** PyMuPDF (`fitz`)
+* **LLM Engine:** Google Generative AI (Gemini 1.5 Flash)
 
-1. Install the requirements
+## ⚙️ Installation & Setup
 
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/JayNoSus/VietAI_project.git
+   cd VietAI_project
    ```
-   $ pip install -r requirements.txt
+
+2. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
    ```
 
-2. Run the app
-
+3. **Set up API Key:**
+   Create a `.streamlit` folder in the root directory, then create a `secrets.toml` file inside it:
+   ```bash
+   mkdir .streamlit
+   touch .streamlit/secrets.toml
    ```
-   $ streamlit run streamlit_app.py
+   Add your Google Gemini API key to the `secrets.toml` file:
+   ```toml
+   API_KEY = "your_actual_api_key_here"
    ```
 
-###
-chatbox = st.container(height=500)
-
-for message in st.session_state.messages:
-  if message["role"] == "model":
-    temp_role = "ai"
-  else:
-    temp_role = "user"
-  chatbox.chat_message(temp_role).markdown(message["parts"])
-
-if prompt := st.chat_input("What is up?"):
-  st.session_state.messages.append({"role": "user", "parts": prompt})
-  chatbox.chat_message("user").markdown(prompt)
-
-  response = chat_session.send_message(prompt)
-  chatbox.chat_message("ai").write_stream(stream_like(response.text))
-  st.session_state.messages.append({"role": "model", "parts": response.text})
-###
+4. **Run the application:**
+   ```bash
+   streamlit run streamlit_app.py
+   ```
